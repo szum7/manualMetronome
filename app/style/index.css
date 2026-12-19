@@ -344,6 +344,10 @@ input:checked+.slider:before {
     transform: translateX(24px);
 }
 
+.counter {
+    font-size: 30px;
+    font-weight: bold;
+}
 
 
 

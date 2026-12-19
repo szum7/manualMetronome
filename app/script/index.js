@@ -158,12 +158,14 @@ EL.knownUserPage.continueBtn.addEventListener("click", async () => {
         showMainPage();
         show(EL.setupTab.server.content);
 
+        let now = getEpochUsec();
         let startTime = calculateStartTimeUsec(
             parseInt(_user.timestamp_usec),
             30,
-            getEpochUsec()
+            now
         );
-        _metronomeServer.start(startTime);
+        let count = getTickCount(parseInt(_user.server.timestamp_usec), now, 30);
+        _metronomeServer.start(startTime, count);
 
         EL.mainApp.tabMetronome.click(); // Set to the Metronome tab
 
@@ -191,14 +193,16 @@ EL.knownUserPage.continueBtn.addEventListener("click", async () => {
             hideAllPage();
             showMainPage();
             show(EL.setupTab.client.content);
-
+            
+            let now = getEpochUsec();
             let startTime = calculateStartTimeUsec(
                 parseInt(_user.server.timestamp_usec),
                 30,
-                getEpochUsec(),
+                now,
                 _user.offset_usec // TODO test needed? Works?
             );
-            _metronomeClient.start(startTime);
+            let count = getTickCount(parseInt(_user.server.timestamp_usec), now, 30);
+            _metronomeClient.start(startTime, count);
 
             EL.mainApp.tabMetronome.click();
 
@@ -211,6 +215,12 @@ EL.knownUserPage.continueBtn.addEventListener("click", async () => {
         }
     }
 });
+
+function getTickCount(startUsec, currentUsec, bpm) {
+  const tickDuration = (60 * 1_000_000) / bpm; // µs per tick
+  const elapsedUsec = currentUsec - startUsec;
+  return Math.floor(elapsedUsec / tickDuration);
+}
 
 EL.chooseTypePage.continueBtn.addEventListener("click", async () => {
 
@@ -240,14 +250,16 @@ EL.chooseTypePage.continueBtn.addEventListener("click", async () => {
             showMainPage();
             show(EL.setupTab.client.content);
 
+            let now = getEpochUsec();
             let startTime = calculateStartTimeUsec(
                 parseInt(_user.server.timestamp_usec),
                 30,
-                getEpochUsec(),
+                now,
                 0
             );
 
-            _metronomeClient.start(startTime);
+            let count = getTickCount(parseInt(_user.server.timestamp_usec), now, 30);
+            _metronomeClient.start(startTime, count);
             _metronomeClient.unmute();
         }
         // No server found
@@ -265,7 +277,7 @@ EL.chooseTypePage.continueBtn.addEventListener("click", async () => {
         show(EL.setupTab.server.content);
 
         let startTime = getEpochUsec();
-        _metronomeServer.start(startTime);
+        _metronomeServer.start(startTime, 0);
         _metronomeServer.unmute();
 
     }
@@ -391,13 +403,16 @@ EL.waitForServerPage.checkBtn.addEventListener("click", async () => {
         showMainPage();
         show(EL.setupTab.client.content);
 
+        let now = getEpochUsec();
         let startTime = calculateStartTimeUsec(
             _user.server.timestamp_usec,
             30,
-            getEpochUsec(),
-            _user.offset_usec // TODO test needed? Works?
+            now,
+            _user.offset_usec
         );
-        _metronomeClient.start(startTime);
+
+        let count = getTickCount(parseInt(_user.server.timestamp_usec), now, 30);
+        _metronomeClient.start(startTime, count);
         _metronomeClient.unmute();
 
     } else {

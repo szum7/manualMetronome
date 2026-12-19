@@ -65,8 +65,8 @@ const EL = {
 };
 
 // Globals
-let _metronomeServer = new Metronome(EL.setupTab.server.blinker, 30, parseInt(EL.header.pitchSelect.value), EL.header.typeSelect.value);
-let _metronomeClient = new Metronome(EL.setupTab.client.blinker, 30, parseInt(EL.header.pitchSelect.value), EL.header.typeSelect.value);
+let _metronomeServer = new Metronome(EL.setupTab.server.blinker, 30, parseInt(EL.header.pitchSelect.value), EL.header.typeSelect.value, "syncCounterServer");
+let _metronomeClient = new Metronome(EL.setupTab.client.blinker, 30, parseInt(EL.header.pitchSelect.value), EL.header.typeSelect.value, "syncCounterClient");
 let _metronome = new Metronome4("metronome-circles", parseInt(EL.header.pitchSelect.value), EL.header.typeSelect.value);
 let _user = {
     "room_id": null,

@@ -133,6 +133,7 @@ require_once "config.php";
                         <div id="serverCircle" class="blinker outer">
                             <div id="serverBlinker" class="blinker inner"></div>
                         </div>
+                        <div id="syncCounterServer" class="counter"></div>
                     </div>
                 </div>
 
@@ -141,9 +142,9 @@ require_once "config.php";
                     <div class="content">
                         <div class="circle-wrap mb10">
                             <div id="clientCircle" class="blinker outer">
-                                <div id="clientBlinker" class="blinker inner">
-                                </div>
-                            </div>
+                                <div id="clientBlinker" class="blinker inner"></div>
+                            </div>                            
+                            <div id="syncCounterClient" class="counter"></div>
                         </div>
                         <div class="pill-buttons mb20">
                             <button data-delta="1000">+1</button>

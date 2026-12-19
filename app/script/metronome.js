@@ -12,9 +12,11 @@ class Metronome {
     #tickType;
     #volume;
     #isFalloff = true;
+    #counter = 0;
+    #counterId;
 
     // Constructor
-    constructor(element, bpm, tickPitch, tickType) {
+    constructor(element, bpm, tickPitch, tickType, counterId) {
         this.#element = element;
         if (!this.#element) {
             throw new Error(`Element with ID "${element}" not found.`);
@@ -24,12 +26,14 @@ class Metronome {
         this.#tickType = tickType;
         this.#volume = 0.3;
         this.#beatPeriodUsec = (60 / bpm) * 1_000_000;
+        this.#counterId = counterId;
     }
     
     // Public methods
-    start(startTimeUsec) {
+    start(startTimeUsec, count) {
         if (this.#running) return;
 
+        this.#counter = count;
         this.#startTimeUsec = startTimeUsec;
         this.#running = true;
         this.#lastBeatNumber = -1;
@@ -102,6 +106,8 @@ class Metronome {
         if (!this.#muted) {
             this.#beep();
         }
+        this.#counter++;
+        document.getElementById(this.#counterId).textContent = this.#counter;
     }
     
     #blink() {
