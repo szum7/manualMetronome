@@ -1,6 +1,6 @@
 <?php
 $production = false;
-$version = "1.3.1";
+$version = "1.3.2";
 
 if ($production == true) {
     require_once 'secret.php';

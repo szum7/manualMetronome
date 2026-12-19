@@ -30,6 +30,7 @@ class Metronome4 {
 
         this.#bpm = bpm;
         this.#startUsec = startTimeUsec;
+        this.#currentBeat = -1;
         this.#running = true;
         this.#schedule();
     }

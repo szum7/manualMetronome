@@ -55,13 +55,9 @@ document.getElementById("startMetronome").addEventListener("click", async () => 
                     response.absolute_start_timestamp_usec,
                     response.bpm,
                     now,
-                    //response.offset * (response.bpm / 30),
-                    //
-                    0,
+                    response.offset,
                     4
                 );
-
-                startTime = startTime + response.offset;
 
                 log(`[RECEIVED] now: ${formatUsec(now)}`);
                 log(`[RECEIVED] ${response.bpm} bpm, offset: ${formatUsecToSec(response.offset)}`);
