@@ -5,6 +5,7 @@ const API_SAVE_CLIENT_OFFSET = "api/save_user_offset.php";
 const API_DELETE_USER = "api/delete_user.php";
 const API_GET_METRONOME = "api/get_metronome.php";
 const API_SET_METRONOME = "api/set_metronome.php";
+const API_CLEAR_DB = "api/clear_db.php";
 
 // Elements
 const EL = {

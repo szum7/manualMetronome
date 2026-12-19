@@ -425,7 +425,7 @@ document.getElementById("clearDb").addEventListener("click", async () => {
         return;
     }
     try {
-        const response = await postJsonAsync("clear_db.php", {});
+        const response = await postJsonAsync(API_CLEAR_DB, {});
         if (response.success === true) {
             log(`Database cleared.`);
         } else {
